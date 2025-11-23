@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Facial Expression Detection - Home{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center mt-5">
+    <div class="col-md-8">
+        <div class="card">
+            <div class="card-header bg-primary text-white">
+                <h2 class="text-center">Welcome to Facial Expression Detection</h2>
+            </div>
+            <div class="card-body">
+                <div class="text-center mb-4">
+                    <img src="{{ url_for('static', filename='images/emotions.png') }}" alt="Emotions" class="img-fluid" style="max-width: 400px;">
+                </div>
+                <p class="lead text-center">
+                    This application uses computer vision and machine learning to detect facial expressions in real-time.
+                </p>
+                <p class="text-center">
+                    Track your emotions over time and gain insights into your emotional patterns.
+                </p>
+                <div class="d-grid gap-2 col-6 mx-auto mt-4">
+                    {% if 'user_id' in session %}
+                        <a href="{{ url_for('dashboard') }}" class="btn btn-primary btn-lg">Go to Dashboard</a>
+                    {% else %}
+                        <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg">Login</a>
+                        <a href="{{ url_for('register') }}" class="btn btn-outline-primary btn-lg">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
